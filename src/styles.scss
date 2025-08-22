@@ -1,7 +1,52 @@
 /* You can add global styles to this file, and also import other style files */
+
+:root {
+  /* Light theme colors */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-tertiary: #e9ecef;
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
+  --text-muted: #adb5bd;
+  --border-color: #dee2e6;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --accent-color: #ff6f61;
+  --accent-hover: #ff5a4a;
+  
+  /* Header specific */
+  --header-bg: #1e1e2f;
+  --header-text: #ffffff;
+  --nav-hover: #ff6f61;
+}
+
+[data-theme='dark'], .dark-theme {
+  /* Dark theme colors */
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2d2d2d;
+  --bg-tertiary: #404040;
+  --text-primary: #ffffff;
+  --text-secondary: #e0e0e0;
+  --text-muted: #a0a0a0;
+  --border-color: #555555;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --accent-color: #ff6f61;
+  --accent-hover: #ff5a4a;
+  
+  /* Header specific */
+  --header-bg: #0f0f1f;
+  --header-text: #ffffff;
+  --nav-hover: #ff6f61;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family:Verdana, Geneva, Tahoma, sans-serif
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
