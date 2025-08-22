@@ -9,6 +9,11 @@
                 <li><a routerLink="/about" routerLinkActive="active">About</a></li>
 
                 <ng-container *ngIf="!isAuthenticated; else authed">
+                    <li class="theme-toggle">
+                        <button (click)="toggleTheme()" class="theme-btn" [attr.aria-label]="isDarkMode ? 'Passer au mode clair' : 'Passer au mode sombre'">
+                            <span class="theme-icon">{{ isDarkMode ? '☀️' : '🌙' }}</span>
+                        </button>
+                    </li>
                     <li><a routerLink="/register" routerLinkActive="active">Register</a></li>
                     <li><a routerLink="/login" routerLinkActive="active">Login</a></li>
                 </ng-container>
@@ -20,6 +25,11 @@
                         </div>
                         <span class="user-name">{{ userDisplayName }}</span>
                         <div class="user-email" *ngIf="currentUser?.email">{{ currentUser?.email }}</div>
+                    </li>
+                    <li class="theme-toggle">
+                        <button (click)="toggleTheme()" class="theme-btn" [attr.aria-label]="isDarkMode ? 'Passer au mode clair' : 'Passer au mode sombre'">
+                            <span class="theme-icon">{{ isDarkMode ? '☀️' : '🌙' }}</span>
+                        </button>
                     </li>
                     <li><a routerLink="/profile" routerLinkActive="active">Profile</a></li>
                     <li><a (click)="logout()" class="logout-btn">Logout</a></li>
