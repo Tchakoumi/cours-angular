@@ -1,8 +1,9 @@
 .header {
-  background: #1e1e2f;
-  color: #fff;
+  background: var(--header-bg);
+  color: var(--header-text);
   padding: 1rem 2rem;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 5px var(--shadow-color);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 
   .header-content {
     max-width: 1200px;
@@ -16,12 +17,12 @@
     a {
       font-size: 1.5rem;
       font-weight: bold;
-      color: #fff;
+      color: var(--header-text);
       text-decoration: none;
       transition: color 0.3s ease;
 
       &:hover {
-        color: #ff6f61;
+        color: var(--nav-hover);
       }
     }
   }
@@ -51,25 +52,25 @@
             justify-content: center;
             width: 36px;
             height: 36px;
-            background: #ff6f61;
+            background: var(--accent-color);
             border-radius: 50%;
             font-weight: bold;
             font-size: 0.9rem;
 
             .avatar-initials {
-              color: #fff;
+              color: var(--header-text);
             }
           }
 
           .user-name {
             font-weight: 600;
-            color: #fff;
+            color: var(--header-text);
             font-size: 0.95rem;
           }
 
           .user-email {
             font-size: 0.8rem;
-            color: rgba(255, 255, 255, 0.7);
+            color: var(--text-muted);
             margin-left: 0.5rem;
             display: none; // Hide email by default, show on larger screens
           }
@@ -81,26 +82,55 @@
           }
         }
 
+        &.theme-toggle {
+          .theme-btn {
+            background: none;
+            border: 1px solid var(--accent-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            
+            .theme-icon {
+              font-size: 1.2rem;
+              transition: transform 0.3s ease;
+            }
+
+            &:hover {
+              background: var(--accent-color);
+              transform: scale(1.1);
+              
+              .theme-icon {
+                transform: rotate(15deg);
+              }
+            }
+          }
+        }
+
         a {
-          color: #fff;
+          color: var(--header-text);
           text-decoration: none;
           font-size: 1rem;
           transition: color 0.3s ease;
           cursor: pointer;
 
           &:hover {
-            color: #ff6f61;
+            color: var(--nav-hover);
           }
 
           &.logout-btn {
             padding: 0.5rem 1rem;
-            border: 1px solid #ff6f61;
+            border: 1px solid var(--accent-color);
             border-radius: 5px;
             transition: all 0.3s ease;
 
             &:hover {
-              background: #ff6f61;
-              color: #fff;
+              background: var(--accent-color);
+              color: var(--header-text);
             }
           }
         }

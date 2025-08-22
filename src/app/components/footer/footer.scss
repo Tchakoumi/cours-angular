@@ -1,7 +1,8 @@
 .footer {
-  background: #1e1e2f;
-  color: #fff;
+  background: var(--header-bg);
+  color: var(--header-text);
   padding: 2rem 1rem;
+  transition: background-color 0.3s ease, color 0.3s ease;
 
   .footer-container {
     max-width: 1200px;
@@ -32,12 +33,12 @@
           gap: 0.5rem;
 
           a {
-            color: #fff;
+            color: var(--header-text);
             text-decoration: none;
             transition: color 0.3s ease;
 
             &:hover {
-              color: #ff6f61;
+              color: var(--accent-color);
             }
           }
         }
@@ -51,12 +52,12 @@
           gap: 0.5rem;
 
           li a {
-            color: #fff;
+            color: var(--header-text);
             text-decoration: none;
             transition: color 0.3s ease;
 
             &:hover {
-              color: #ff6f61;
+              color: var(--accent-color);
             }
           }
         }
@@ -74,8 +75,8 @@
             }
 
             button {
-              background: #ff6f61;
-              color: #fff;
+              background: var(--accent-color);
+              color: var(--header-text);
               border: none;
               border-radius: 4px;
               padding: 0.5rem 1rem;
@@ -83,7 +84,7 @@
               transition: background 0.3s ease;
 
               &:hover {
-                background: #e85b50;
+                background: var(--accent-hover);
               }
             }
           }
