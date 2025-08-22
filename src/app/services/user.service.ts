@@ -1,7 +1,8 @@
-import { Injectable } from "@angular/core";
+import { Injectable, inject } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { API_ENDPOINTS } from "../config/api.config";
 import { Observable, tap } from "rxjs";
+import { UserContextService } from "./user-context.service";
 
 export interface UserProfile {
     id?: string;
@@ -19,9 +20,10 @@ export interface UpdateUserPayload {
 @Injectable({
     providedIn: 'root'
 })
-
 export class UserService {
-    constructor(private http:HttpClient) {}
+    private userContextService = inject(UserContextService);
+
+    constructor(private http: HttpClient) {}
 
     getProfile(): Observable<UserProfile> {
         return this.http.get<UserProfile>(API_ENDPOINTS.user.profile);
@@ -29,7 +31,10 @@ export class UserService {
 
     updateProfile(payload: UpdateUserPayload): Observable<UserProfile> {
         return this.http.put<UserProfile>(API_ENDPOINTS.user.profile, payload)
-   }
+            .pipe(tap((updatedUser) => {
+                this.userContextService.setUser(updatedUser);
+            }));
+    }
 
     deleteProfile() {
         return this.http.delete<UserProfile>(API_ENDPOINTS.user.profile)
