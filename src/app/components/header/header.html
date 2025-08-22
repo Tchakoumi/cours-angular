@@ -14,8 +14,15 @@
                 </ng-container>
 
                 <ng-template #authed>
+                    <li class="user-info">
+                        <div class="user-avatar">
+                            <span class="avatar-initials">{{ userInitials }}</span>
+                        </div>
+                        <span class="user-name">{{ userDisplayName }}</span>
+                        <div class="user-email" *ngIf="currentUser?.email">{{ currentUser?.email }}</div>
+                    </li>
                     <li><a routerLink="/profile" routerLinkActive="active">Profile</a></li>
-                    <li><a (click)="logout()">Logout</a></li>
+                    <li><a (click)="logout()" class="logout-btn">Logout</a></li>
                 </ng-template>
             </ul>
         </nav>
